@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parkour Kalcer</title>
+    <link rel="stylesheet" href="/src/styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Game UI -->
+        <div id="game-ui" class="absolute inset-0 z-20 pointer-events-none">
+            <div class="flex flex-col items-center justify-center h-full">
+                <!-- Start Screen -->
+                <div id="start-screen" class="text-center pointer-events-auto z-30">
+                    <div class="mb-12">
+                        <h1 class="text-8xl font-black text-cyan-400 neon-text mb-4" style="letter-spacing: 4px;">
+                            PARKOUR
+                        </h1>
+                        <h2 class="text-6xl font-black text-pink-400 neon-text" style="letter-spacing: 3px; color: #ff00ff;">
+                            KALCER
+                        </h2>
+                    </div>
+                    <div class="mb-8">
+                        <p class="text-yellow-300 text-xl mb-2" style="text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);">
+                            Tap or Press SPACE to Jump
+                        </p>
+                        <p class="text-cyan-300 text-lg" style="text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);">
+                            Avoid the obstacles and survive as long as you can!
+                        </p>
+                    </div>
+                    <button id="start-btn" class="neon-button px-12 py-5 text-white text-2xl font-bold rounded-lg uppercase tracking-wider">
+                        Start Game
+                    </button>
+                </div>
+                
+                <!-- Level Selection Screen -->
+                <div id="level-selection" class="hidden text-center pointer-events-auto z-30">
+                    <div class="mb-8">
+                        <h2 class="text-6xl font-black text-cyan-400 neon-text mb-4 uppercase" style="letter-spacing: 3px;">
+                            Select Level
+                        </h2>
+                    </div>
+                    <div class="flex flex-wrap justify-center gap-6 max-w-4xl mx-auto">
+                        <!-- Level 1 Box -->
+                        <div class="level-box bg-black bg-opacity-60 p-8 rounded-xl border-2 border-cyan-400 cursor-pointer hover:border-yellow-400 transition-all" 
+                             style="box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); min-width: 200px;" 
+                             data-level="1">
+                            <div class="text-cyan-300 text-4xl font-bold mb-4" style="text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);">
+                                Level 1
+                            </div>
+                            <div class="text-yellow-300 text-lg mb-2" style="text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);">
+                                Beginner
+                            </div>
+                            <div class="text-cyan-300 text-sm">
+                                Survive as long as you can!
+                            </div>
+                        </div>
+                    </div>
+                    <button id="back-btn" class="mt-8 neon-button px-8 py-3 text-white text-xl font-bold rounded-lg uppercase tracking-wider">
+                        Back
+                    </button>
+                </div>
+                
+                <!-- Game HUD -->
+                <div id="game-hud" class="hidden absolute inset-0 pointer-events-none z-30">
+                    <!-- Score Display -->
+                    <div class="absolute top-6 left-6 pointer-events-auto">
+                        <div class="bg-black bg-opacity-60 px-6 py-3 rounded-lg border-2 border-cyan-400" style="box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);">
+                            <div class="text-cyan-300 text-3xl font-bold" style="text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);">
+                                Score: <span id="score" class="text-yellow-300">0</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Hamburger Menu Button -->
+                    <div class="absolute top-6 right-6 pointer-events-auto">
+                        <button id="hamburger-btn" class="bg-black bg-opacity-60 p-3 rounded-lg border-2 border-cyan-400 hover:bg-opacity-80 transition-all" style="box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);">
+                            <!-- Hamburger Icon (3 lines) -->
+                            <div class="flex flex-col gap-1.5 w-6">
+                                <div class="h-0.5 bg-cyan-300 rounded transition-all" style="box-shadow: 0 0 5px rgba(0, 255, 255, 0.8);"></div>
+                                <div class="h-0.5 bg-cyan-300 rounded transition-all" style="box-shadow: 0 0 5px rgba(0, 255, 255, 0.8);"></div>
+                                <div class="h-0.5 bg-cyan-300 rounded transition-all" style="box-shadow: 0 0 5px rgba(0, 255, 255, 0.8);"></div>
+                            </div>
+                        </button>
+                        
+                        <!-- Dropdown Menu -->
+                        <div id="hamburger-menu" class="hidden absolute top-full right-0 mt-2 bg-black bg-opacity-90 rounded-lg border-2 border-cyan-400 overflow-hidden" style="box-shadow: 0 0 20px rgba(0, 255, 255, 0.5); min-width: 180px; z-40;">
+                            <button id="pause-resume-btn" class="w-full px-6 py-3 text-left text-cyan-300 text-lg font-bold hover:bg-cyan-400 hover:bg-opacity-20 transition-all uppercase tracking-wider" style="text-shadow: 0 0 10px rgba(0, 255, 255, 0.8); border-bottom: 1px solid rgba(0, 255, 255, 0.3);">
+                                Pause
+                            </button>
+                            <button id="exit-btn" class="w-full px-6 py-3 text-left text-yellow-300 text-lg font-bold hover:bg-yellow-400 hover:bg-opacity-20 transition-all uppercase tracking-wider" style="text-shadow: 0 0 10px rgba(255, 255, 0, 0.8);">
+                                Exit
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Game Over Screen -->
+                <div id="game-over" class="hidden text-center pointer-events-auto z-30">
+                    <div class="bg-black bg-opacity-80 px-12 py-10 rounded-xl border-4 border-red-500" style="box-shadow: 0 0 30px rgba(255, 0, 0, 0.6);">
+                        <h2 class="text-6xl font-black text-red-400 neon-text mb-6 uppercase" style="color: #ff3366; letter-spacing: 3px;">
+                            Game Over!
+                        </h2>
+                        <p class="text-cyan-300 text-3xl mb-8 font-bold" style="text-shadow: 0 0 10px rgba(0, 255, 255, 0.8);">
+                            Final Score: <span id="final-score" class="text-yellow-300">0</span>
+                        </p>
+                        <div class="flex gap-4 justify-center">
+                            <button id="restart-btn" class="neon-button-green px-10 py-4 text-white text-xl font-bold rounded-lg uppercase tracking-wider">
+                                Play Again
+                            </button>
+                            <button id="back-to-levels-btn" class="neon-button px-10 py-4 text-white text-xl font-bold rounded-lg uppercase tracking-wider">
+                                Level Selection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Phaser Canvas will be injected here -->
+        <div id="game-container"></div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>
+
